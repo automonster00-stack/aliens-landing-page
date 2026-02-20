@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aliens Landing</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#0b0b14;--neon:#22ff88;--purple:#7a5cff;--text:#e8e8f0}
+    *{box-sizing:border-box}
+    html,body{margin:0;height:100%}
+    body{font-family:Inter, system-ui, Arial; background: radial-gradient(circle at 20% -10%, rgba(80,0,80,.6), transparent 40%), radial-gradient(circle at 100% 0, rgba(0,80,120,.6), transparent 40%), var(--bg); color:var(--text)}
+    header{padding:40px 20px;text-align:center}
+    .hero{max-width:1000px;margin:0 auto;padding:40px 20px;text-align:left;}
+    h1{font-size:3rem; margin:0 0 10px; color:#fff}
+    p{color:#d6d6e0; font-size:1.125rem;}
+    .cta{margin-top:20px}
+    .btn{background: var(--neon); color:#07150a; padding:14px 22px; border:none; border-radius:6px; font-weight:700; cursor:pointer;}
+    .features{display:grid;grid-template-columns:repeat(4,1fr);gap:16px; padding:20px; max-width:1100px; margin:0 auto}
+    .card{background: rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.08); padding:16px;border-radius:8px;text-align:center}
+    footer{text-align:center; padding:20px; color:#a0a0b0}
+    @media (max-width: 900px){ .features{grid-template-columns:1fr 1fr} }
+    @media (max-width: 520px){ .features{grid-template-columns:1fr} .hero{padding:20px} }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="hero" aria-label="Hero section">
+      <h1>مرحبا إلى المهمة الفضائية: هبوط الزواحف في صفحة الهبوط</h1>
+      <p>دليلك إلى عالم مفعم بالألوان النيون والتجارب التفاعلية التي تفتح باباً لعالم بعيد عن الواقع.</p>
+      <div class="cta"><button class="btn" onclick="alert('انضموا إلى المجتمع الفضائي!')">انضموا إلى الرحلة</button></div>
+    </div>
+  </header>
+  <section class="features" aria-label="Features">
+    <div class="card"><strong>تفاعل حي</strong><br/>نافذة تنقل نابضة بالحياة</div>
+    <div class="card"><strong>تصميم فريد</strong><br/>ثيمات نيون فلكية</div>
+    <div class="card"><strong>أمان بسيط</strong><br/>تجربة صديقة للمستخدم</div>
+    <div class="card"><strong>CTA قوي</strong><br/>دعوة للمشاركة</div>
+  </section>
+  <section style="max-width:1000px;margin:0 auto;padding:0 20px 40px;text-align:center">
+    <p>للمزيد من المعلومات أو التواصل، تواصل معنا.</p>
+  </section>
+  <footer>© aliens-landing • GitHub Pages</footer>
+</body>
+</html>
