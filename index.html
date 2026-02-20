@@ -1,45 +1,131 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="he" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Aliens Landing</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <title>🛸 החייזרים באים</title>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;700;900&display=swap" rel="stylesheet">
   <style>
-    :root{--bg:#0b0b14;--neon:#22ff88;--purple:#7a5cff;--text:#e8e8f0}
-    *{box-sizing:border-box}
-    html,body{margin:0;height:100%}
-    body{font-family:Inter, system-ui, Arial; background: radial-gradient(circle at 20% -10%, rgba(80,0,80,.6), transparent 40%), radial-gradient(circle at 100% 0, rgba(0,80,120,.6), transparent 40%), var(--bg); color:var(--text)}
-    header{padding:40px 20px;text-align:center}
-    .hero{max-width:1000px;margin:0 auto;padding:40px 20px;text-align:left;}
-    h1{font-size:3rem; margin:0 0 10px; color:#fff}
-    p{color:#d6d6e0; font-size:1.125rem;}
-    .cta{margin-top:20px}
-    .btn{background: var(--neon); color:#07150a; padding:14px 22px; border:none; border-radius:6px; font-weight:700; cursor:pointer;}
-    .features{display:grid;grid-template-columns:repeat(4,1fr);gap:16px; padding:20px; max-width:1100px; margin:0 auto}
-    .card{background: rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.08); padding:16px;border-radius:8px;text-align:center}
-    footer{text-align:center; padding:20px; color:#a0a0b0}
-    @media (max-width: 900px){ .features{grid-template-columns:1fr 1fr} }
-    @media (max-width: 520px){ .features{grid-template-columns:1fr} .hero{padding:20px} }
+    *{margin:0;padding:0;box-sizing:border-box}
+    :root{--bg:#0a0a1a;--neon:#00ff88;--purple:#8b5cf6;--pink:#ff2d78;--text:#e4e4f0;--card-bg:rgba(255,255,255,.04);--glow:0 0 30px rgba(0,255,136,.3)}
+    html{scroll-behavior:smooth}
+    body{font-family:'Heebo',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden}
+
+    /* Stars */
+    .stars{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0}
+    .stars span{position:absolute;border-radius:50%;background:#fff;animation:twinkle var(--d,3s) infinite alternate}
+    @keyframes twinkle{0%{opacity:.2;transform:scale(.8)}100%{opacity:1;transform:scale(1.2)}}
+
+    /* Hero */
+    .hero{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 20px}
+    .ufo{font-size:6rem;animation:float 3s ease-in-out infinite;filter:drop-shadow(var(--glow))}
+    @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-20px)}}
+    h1{font-size:clamp(2.2rem,6vw,4.5rem);font-weight:900;background:linear-gradient(135deg,var(--neon),var(--purple),var(--pink));-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin:20px 0 10px}
+    .subtitle{font-size:clamp(1rem,2.5vw,1.4rem);color:#b0b0c8;max-width:600px;margin:0 auto 30px;line-height:1.7}
+    .btn{display:inline-block;padding:16px 36px;border:none;border-radius:50px;font-size:1.1rem;font-weight:700;cursor:pointer;color:#050510;background:linear-gradient(135deg,var(--neon),#00cc6a);box-shadow:var(--glow);transition:transform .2s,box-shadow .2s;text-decoration:none;font-family:inherit}
+    .btn:hover{transform:scale(1.06);box-shadow:0 0 50px rgba(0,255,136,.5)}
+
+    /* Section */
+    section{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:60px 20px}
+    .section-title{font-size:2rem;font-weight:900;text-align:center;margin-bottom:40px;color:#fff}
+
+    /* Features */
+    .features{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+    .card{background:var(--card-bg);border:1px solid rgba(255,255,255,.07);border-radius:16px;padding:28px 20px;text-align:center;transition:transform .25s,border-color .25s}
+    .card:hover{transform:translateY(-6px);border-color:var(--neon)}
+    .card .icon{font-size:2.8rem;margin-bottom:12px}
+    .card h3{font-size:1.15rem;margin-bottom:8px;color:#fff}
+    .card p{font-size:.92rem;color:#a0a0b8;line-height:1.6}
+
+    /* Stats */
+    .stats{display:flex;justify-content:center;gap:50px;flex-wrap:wrap;margin-top:20px}
+    .stat{text-align:center}
+    .stat .num{font-size:2.6rem;font-weight:900;color:var(--neon)}
+    .stat .label{color:#a0a0b8;font-size:.95rem}
+
+    /* CTA */
+    .cta-section{text-align:center;padding:80px 20px}
+    .cta-section p{font-size:1.2rem;color:#b0b0c8;margin-bottom:24px}
+
+    /* Footer */
+    footer{text-align:center;padding:30px;color:#606080;font-size:.85rem;border-top:1px solid rgba(255,255,255,.05)}
+
+    /* Beam effect */
+    .beam{position:absolute;top:70%;left:50%;transform:translateX(-50%);width:120px;height:300px;background:linear-gradient(to bottom,rgba(0,255,136,.15),transparent);clip-path:polygon(30% 0,70% 0,100% 100%,0 100%);animation:pulse 2s ease-in-out infinite;pointer-events:none}
+    @keyframes pulse{0%,100%{opacity:.4}50%{opacity:.9}}
+
+    @media(max-width:900px){.features{grid-template-columns:1fr 1fr}}
+    @media(max-width:520px){.features{grid-template-columns:1fr}.stats{gap:30px}}
   </style>
 </head>
 <body>
-  <header>
-    <div class="hero" aria-label="Hero section">
-      <h1>مرحبا إلى المهمة الفضائية: هبوط الزواحف في صفحة الهبوط</h1>
-      <p>دليلك إلى عالم مفعم بالألوان النيون والتجارب التفاعلية التي تفتح باباً لعالم بعيد عن الواقع.</p>
-      <div class="cta"><button class="btn" onclick="alert('انضموا إلى المجتمع الفضائي!')">انضموا إلى الرحلة</button></div>
+
+<!-- Stars background -->
+<div class="stars" id="stars"></div>
+
+<!-- Hero -->
+<div class="hero">
+  <div class="beam"></div>
+  <div class="ufo">🛸</div>
+  <h1>החייזרים באים</h1>
+  <p class="subtitle">הם חצו גלקסיות, עברו חורי תולעת, ושרדו את הפקקים בכביש 6.<br>עכשיו הם כאן. האם אתם מוכנים?</p>
+  <a href="#features" class="btn">🚀 גלו את המשימה</a>
+</div>
+
+<!-- Features -->
+<section id="features">
+  <h2 class="section-title">מה ידוע לנו?</h2>
+  <div class="features">
+    <div class="card">
+      <div class="icon">👽</div>
+      <h3>מינים ידועים</h3>
+      <p>מעל 47 מיני חייזרים תועדו, מהאפורים הקטנים ועד לזוחלים מגלקסיית אנדרומדה.</p>
     </div>
-  </header>
-  <section class="features" aria-label="Features">
-    <div class="card"><strong>تفاعل حي</strong><br/>نافذة تنقل نابضة بالحياة</div>
-    <div class="card"><strong>تصميم فريد</strong><br/>ثيمات نيون فلكية</div>
-    <div class="card"><strong>أمان بسيط</strong><br/>تجربة صديقة للمستخدم</div>
-    <div class="card"><strong>CTA قوي</strong><br/>دعوة للمشاركة</div>
-  </section>
-  <section style="max-width:1000px;margin:0 auto;padding:0 20px 40px;text-align:center">
-    <p>للمزيد من المعلومات أو التواصل، تواصل معنا.</p>
-  </section>
-  <footer>© aliens-landing • GitHub Pages</footer>
+    <div class="card">
+      <div class="icon">🌌</div>
+      <h3>נקודות נחיתה</h3>
+      <p>מרמת הגולן ועד הנגב — נקודות חמות שבהן דווחו תצפיות על עב"מים בשנים האחרונות.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🔬</div>
+      <h3>טכנולוגיה מתקדמת</h3>
+      <p>כלי טיס שעוקפים את חוקי הפיזיקה, תקשורת טלפתית, ומערכות הסוואה שלא ניתן לגלות.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🤝</div>
+      <h3>מגע ראשון</h3>
+      <p>הפרוטוקול הבינלאומי למגע ראשון — מה לעשות כשהם נוחתים בחצר האחורית שלכם.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Stats -->
+<section>
+  <h2 class="section-title">במספרים</h2>
+  <div class="stats">
+    <div class="stat"><div class="num" data-target="12847">0</div><div class="label">דיווחי תצפיות</div></div>
+    <div class="stat"><div class="num" data-target="47">0</div><div class="label">מינים מתועדים</div></div>
+    <div class="stat"><div class="num" data-target="193">0</div><div class="label">מדינות מעורבות</div></div>
+    <div class="stat"><div class="num" data-target="8">0</div><div class="label">נחיתות מאושרות</div></div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-section">
+  <h2 class="section-title">מוכנים להצטרף למשימה?</h2>
+  <p>הירשמו לקבלת עדכונים בזמן אמת על פעילות חייזרית בסביבתכם.</p>
+  <a href="#" class="btn" onclick="event.preventDefault();alert('🛸 ברוכים הבאים למשימה! נהיה בקשר.')">✨ הצטרפו עכשיו</a>
+</div>
+
+<footer>🛸 החייזרים באים &copy; 2025 &bull; כל הזכויות שמורות לפדרציה הגלקטית</footer>
+
+<script>
+// Generate stars
+(function(){const c=document.getElementById('stars');for(let i=0;i<120;i++){const s=document.createElement('span');const sz=Math.random()*2.5+1;s.style.cssText=`width:${sz}px;height:${sz}px;top:${Math.random()*100}%;left:${Math.random()*100}%;--d:${Math.random()*4+2}s;animation-delay:${Math.random()*3}s`;c.appendChild(s)}})();
+
+// Counter animation
+const observer=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){const el=e.target;const target=+el.dataset.target;let current=0;const step=Math.ceil(target/60);const timer=setInterval(()=>{current+=step;if(current>=target){current=target;clearInterval(timer)}el.textContent=current.toLocaleString()},30);observer.unobserve(el)}})},{threshold:.5});
+document.querySelectorAll('.num[data-target]').forEach(el=>observer.observe(el));
+</script>
 </body>
 </html>
